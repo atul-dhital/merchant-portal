@@ -25,6 +25,10 @@ import type {
   User,
 } from './types';
 
+if (process.env['NODE_ENV'] === 'production') {
+  throw new Error("The synthetic mock API must not run in production.");
+}
+
 const app = express();
 const applications: Application[] = buildSeed();
 
@@ -495,7 +499,7 @@ app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
 // HTTP API and Socket.IO (real-time status updates) share one port.
 const httpServer = createServer(app);
 attachRealtime(httpServer);
-httpServer.listen(PORT, () => {
+httpServer.listen(PORT, "127.0.0.1", () => {
   console.log(
     `Mock API + Socket.IO on http://localhost:${PORT} (latency ${LATENCY_MS}ms, fail rate ${FAIL_RATE})`,
   );
