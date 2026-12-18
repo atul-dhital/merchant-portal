@@ -295,3 +295,5 @@ Verification:
 - a scripted browser walkthrough of every role against the mock API;
 - the production build served under the CSP from SECURITY.md, plus an axe-core WCAG 2.1 AA scan, both with no violations;
 - direct API requests confirming the server enforces permissions and masks sensitive fields.
+
+**Last Updated:** 2026-12-18
